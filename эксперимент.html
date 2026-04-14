@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>✨ Приглашение на День Рождения | Торжество стиля</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- canvas-confetti для праздничного салюта -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+    background: linear-gradient(145deg, #ffdde1, #ee9ca7);
+}
+.invitation-card {
+    background: rgba(255, 245, 245, 0.96);
+    border-radius: 48px;
+}
+.hero {
+    background: linear-gradient(130deg, #fbc2eb, #a6c1ee);
+}
+.hero h1 {
+    color: #4a2c3a;
+}
+.countdown {
+    background: #ffe0e7;
+    color: #8b5a6b;
+}
+button.submit-btn {
+    background: linear-gradient(95deg, #f857a6, #ff5858);
+}
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(8deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* главная карточка — эффект стекла */
+        .invitation-card {
+            max-width: 680px;
+            width: 100%;
+            margin: 1rem auto;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border-radius: 56px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.3);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: cardAppear 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .invitation-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 40px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        /* хедер с праздничной лентой */
+        .hero {
+            background: linear-gradient(120deg, #ffd89b, #c7e9fb);
+            padding: 2rem 1.8rem 1.8rem;
+            text-align: center;
+            color: #2c1a3a;
+            border-bottom: 3px dashed #ffb347;
+        }
+
+        .hero i {
+            font-size: 3.2rem;
+            background: rgba(255, 215, 130, 0.6);
+            padding: 0.6rem;
+            border-radius: 60px;
+            margin-bottom: 0.8rem;
+            display: inline-block;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+            font-size: 2.4rem;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.4rem;
+            text-shadow: 2px 2px 8px rgba(255, 215, 150, 0.5);
+        }
+
+        .hero .sub {
+            font-size: 1rem;
+            font-weight: 500;
+            opacity: 0.85;
+            background: rgba(0,0,0,0.05);
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+        }
+
+        /* основное содержимое */
+        .content {
+            padding: 2rem 2rem 1.8rem;
+        }
+
+        .greeting {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .greeting h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            color: #3a2b4f;
+            margin-bottom: 0.5rem;
+        }
+
+        .greeting p {
+            color: #5c4b6e;
+            font-size: 1rem;
+            line-height: 1.4;
+            max-width: 85%;
+            margin: 0 auto;
+        }
+
+        /* детали события */
+        .details-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            background: #fef7e8;
+            border-radius: 38px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: inset 0 1px 3px #0001, 0 8px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .detail-item {
+            flex: 1;
+            min-width: 130px;
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            background: white;
+            padding: 0.8rem 1.2rem;
+            border-radius: 60px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            transition: all 0.2s;
+        }
+
+        .detail-item i {
+            font-size: 1.8rem;
+            color: #e67e22;
+            width: 2rem;
+        }
+
+        .detail-text {
+            font-weight: 500;
+        }
+
+        .detail-text strong {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #b1622c;
+        }
+
+        .detail-text span {
+            font-size: 0.95rem;
+            color: #2d2b36;
+            font-weight: 600;
+        }
+
+        /* таймер обратного отсчёта */
+        .countdown {
+            text-align: center;
+            background: linear-gradient(110deg, #2e2442, #211a30);
+            border-radius: 48px;
+            padding: 1.2rem 1rem;
+            margin-bottom: 2rem;
+            color: white;
+        }
+
+        .countdown p {
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.7rem;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 1.3rem;
+            flex-wrap: wrap;
+        }
+
+        .time-block {
+            background: rgba(255,255,240,0.12);
+            backdrop-filter: blur(2px);
+            padding: 0.4rem 0.9rem;
+            border-radius: 28px;
+            min-width: 70px;
+        }
+
+        .time-number {
+            font-size: 2rem;
+            font-weight: 800;
+            font-family: monospace;
+            letter-spacing: 2px;
+            line-height: 1;
+        }
+
+        .time-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-weight: 400;
+            opacity: 0.8;
+        }
+
+        /* RSVP форма */
+        .rsvp-section {
+            background: #fff3e4;
+            border-radius: 40px;
+            padding: 1.8rem;
+            margin-top: 0.2rem;
+        }
+
+        .rsvp-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #4a2a5e;
+            margin-bottom: 1.2rem;
+        }
+
+        .rsvp-title i {
+            font-size: 1.7rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #3a2c44;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border-radius: 48px;
+            border: 1.5px solid #ecd9c2;
+            background: white;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #ffa559;
+            box-shadow: 0 0 0 3px rgba(255, 165, 89, 0.2);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 0.3rem;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #f9efdf;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .radio-option.selected {
+            background: #ffddb0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .radio-option input {
+            width: 18px;
+            height: 18px;
+            margin: 0;
+            accent-color: #e67e22;
+        }
+
+        button.submit-btn {
+            background: linear-gradient(95deg, #ff8c42, #ff5e6c);
+            border: none;
+            width: 100%;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: 700;
+            color: white;
+            border-radius: 48px;
+            cursor: pointer;
+            margin-top: 0.8rem;
+            transition: 0.2s;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+            font-family: inherit;
+        }
+
+        button.submit-btn:hover {
+            transform: scale(0.98);
+            background: linear-gradient(95deg, #ff7730, #ff4757);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+        }
+
+        .response-message {
+            background: #eaf7e6;
+            border-radius: 32px;
+            padding: 1rem;
+            text-align: center;
+            margin-top: 1rem;
+            color: #2c6e2c;
+            font-weight: 500;
+        }
+
+        .change-response {
+            background: none;
+            border: none;
+            color: #e67e22;
+            font-weight: 600;
+            margin-top: 0.6rem;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 0.85rem;
+        }
+
+        .map-link {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .map-link a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #211a30;
+            color: #ffddb0;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+
+        .map-link a:hover {
+            background: #3a2b5a;
+            color: white;
+        }
+
+        footer {
+            font-size: 0.7rem;
+            text-align: center;
+            padding: 1.2rem;
+            color: #a58ebe;
+            border-top: 1px solid #eeddcc;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 550px) {
+            .invitation-card {
+                border-radius: 38px;
+            }
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            .details-grid {
+                flex-direction: column;
+            }
+            .detail-item {
+                width: 100%;
+            }
+            .timer {
+                gap: 0.8rem;
+            }
+            .time-block {
+                min-width: 55px;
+                padding: 0.3rem 0.6rem;
+            }
+            .time-number {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="invitation-card" id="invitationApp">
+    <div class="hero">
+        <i class="fas fa-birthday-cake"></i>
+        <h1>✨ 23 апреля ✨</h1>
+        <div class="sub">Вечер «35» лет</div>
+    </div>
+
+    <div class="content">
+        <div class="greeting">
+            <h2>д.Вова и т.Лариса!</h2>
+            <p>🎉 С радостью приглашаю Вас на мой День Рождения! Будем общаться, смеяться и создавать самые тёплые воспоминания.</p>
+        </div>
+
+        <!-- детали -->
+        <div class="details-grid">
+            <div class="detail-item">
+                <i class="fas fa-calendar-alt"></i>
+                <div class="detail-text">
+                    <strong>ДАТА</strong>
+                    <span>23 апреля 2026</span>
+                </div>
+            </div>
+            <div class="detail-item">
+                <i class="fas fa-clock"></i>
+                <div class="detail-text">
+                    <strong>ВРЕМЯ</strong>
+                    <span>18:00</span>
+                </div>
+            </div>
+            <div class="detail-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <div class="detail-text">
+                    <strong>ЛОКАЦИЯ</strong>
+                    <span>Ресторан "Чеснок"</span>
+                </div>
+            </div>
+            <div class="detail-item">
+                <i class="fas fa-tshirt"></i>
+                <div class="detail-text">
+                    <strong>ДРЕСС-КОД</strong>
+                    <span>Элегантный</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- обратный отсчёт -->
+        <div class="countdown" id="countdownWidget">
+            <p><i class="far fa-hourglass-half"></i> До торжества осталось:</p>
+            <div class="timer" id="timerDisplay">
+                <div class="time-block"><span class="time-number" id="days">00</span><div class="time-label">дней</div></div>
+                <div class="time-block"><span class="time-number" id="hours">00</span><div class="time-label">часов</div></div>
+                <div class="time-block"><span class="time-number" id="minutes">00</span><div class="time-label">минут</div></div>
+                <div class="time-block"><span class="time-number" id="seconds">00</span><div class="time-label">секунд</div></div>
+            </div>
+        </div>
+
+        <!-- RSVP блок: форма ответа / сохранённый ответ -->
+        <div class="rsvp-section" id="rsvpBlock">
+            <div class="rsvp-title">
+                <i class="fas fa-envelope-open-text"></i>
+                <span>Пожалуйста, подтвердите участие</span>
+            </div>
+
+            <!-- динамическая область: форма или уже отправленный ответ -->
+            <div id="rsvpFormContainer">
+                <!-- стандартная форма (показывается, если ответ не отправлен) -->
+                <form id="rsvpForm">
+                    <div class="form-group">
+                        <label><i class="far fa-user"></i> Ваше имя</label>
+                        <input type="text" id="guestName" placeholder="Например, Анастасия" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Статус</label>
+                        <div class="radio-group" id="radioGroup">
+                            <label class="radio-option" data-value="coming">
+                                <input type="radio" name="attendance" value="coming" checked> 🎉 Приду с радостью!
+                            </label>
+                            <label class="radio-option" data-value="decline">
+                                <input type="radio" name="attendance" value="decline"> 😔 Не смогу, к сожалению
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn" id="submitResponseBtn">
+                        <i class="fas fa-paper-plane"></i> Отправить ответ
+                    </button>
+                </form>
+            </div>
+
+            <div class="map-link">
+                <a href="https://yandex.ru/maps/?text=Ресторан+Чеснок+Калининград&ll=20.502015,54.744846&z=16" target="_blank">
+                    <i class="fas fa-location-dot"></i> Открыть карту с местом
+                </a>
+            </div>
+        </div>
+        <footer>
+            <i class="fas fa-heart" style="color:#ff6b6b;"></i> С нетерпением жду встречи! · Ваша именинница Вероника
+        </footer>
+    </div>
+</div>
+
+<script>
+    // === ДАННЫЕ МЕРОПРИЯТИЯ ===
+    const EVENT_DATE = new Date(2026, 3, 23, 18, 0, 0);  // 23 апреля 2026, 18:00 (месяц 3 = апрель)
+   
+    // Хранилище ответа в sessionStorage
+    const STORAGE_KEY = 'birthday_rsvp_response';
+
+    // Функция обновления обратного отсчёта
+    function updateCountdown() {
+        const now = new Date();
+        const diff = EVENT_DATE - now;
+       
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+       
+        if (diff <= 0) {
+            // Событие уже наступило
+            daysEl.innerText = '00';
+            hoursEl.innerText = '00';
+            minutesEl.innerText = '00';
+            secondsEl.innerText = '00';
+            const countdownDiv = document.getElementById('countdownWidget');
+            if (countdownDiv && !countdownDiv.querySelector('.expired-message')) {
+                const msg = document.createElement('div');
+                msg.className = 'expired-message';
+                msg.style.marginTop = '10px';
+                msg.style.fontWeight = 'bold';
+                msg.innerHTML = '🎊 Вечеринка уже началась! Присоединяйся скорее 🎊';
+                countdownDiv.appendChild(msg);
+            }
+            return;
+        }
+       
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (86400000)) / (3600000));
+        const minutes = Math.floor((diff % 3600000) / 60000);
+        const seconds = Math.floor((diff % 60000) / 1000);
+       
+        daysEl.innerText = days < 10 ? '0' + days : days;
+        hoursEl.innerText = hours < 10 ? '0' + hours : hours;
+        minutesEl.innerText = minutes < 10 ? '0' + minutes : minutes;
+        secondsEl.innerText = seconds < 10 ? '0' + seconds : seconds;
+    }
+   
+    // запускаем таймер и обновляем каждую секунду
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+   
+    // === Логика RSVP: сохранение ответа и отображение ===
+   
+    // Функция для запуска конфетти (праздник при подтверждении "Приду")
+    function launchConfetti() {
+        canvasConfetti({
+            particleCount: 140,
+            spread: 70,
+            origin: { y: 0.6 },
+            startVelocity: 18,
+            colors: ['#ffb347', '#ff5e6c', '#f9c74f', '#90be6d', '#577590']
+        });
+        setTimeout(() => {
+            canvasConfetti({
+                particleCount: 50,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0, y: 0.7 }
+            });
+            canvasConfetti({
+                particleCount: 50,
+                angle: 120,
+                spread: 55,
+                origin: { x: 1, y: 0.7 }
+            });
+        }, 150);
+    }
+   
+    // Показать сообщение после отправки (динамическая замена)
+    function displayResponseCard(name, attendanceStatus) {
+        const container = document.getElementById('rsvpFormContainer');
+        if (!container) return;
+       
+        const statusText = (attendanceStatus === 'coming') ? '🎉 Приду с радостью!' : '😔 Не смогу присутствовать';
+        const statusIcon = (attendanceStatus === 'coming') ? '🎈' : '🌸';
+       
+        const responseHtml = `
+            <div class="response-message">
+                <i class="fas fa-check-circle"></i> Спасибо, <strong>${escapeHtml(name)}</strong>! <br>
+                Ваш ответ: ${statusText} ${statusIcon}
+                <div style="font-size:0.8rem; margin-top: 8px;">Мы сохранили ваше подтверждение ✨</div>
+                <button class="change-response" id="changeResponseBtn">✏️ Изменить ответ</button>
+            </div>
+        `;
+        container.innerHTML = responseHtml;
+       
+        // Кнопка изменения ответа
+        const changeBtn = document.getElementById('changeResponseBtn');
+        if (changeBtn) {
+            changeBtn.addEventListener('click', () => {
+                // очищаем сохранённые данные и перезагружаем форму
+                sessionStorage.removeItem(STORAGE_KEY);
+                loadInitialForm();
+            });
+        }
+    }
+   
+    // вспомогательная функция экранирования
+    function escapeHtml(str) {
+        if (!str) return 'Гость';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).trim();
+    }
+   
+    // Загружаем форму (первоначальное состояние)
+    function loadInitialForm() {
+        const container = document.getElementById('rsvpFormContainer');
+        if (!container) return;
+       
+        // форма html с теми же значениями по умолчанию
+        const formHtml = `
+            <form id="rsvpForm">
+                <div class="form-group">
+                    <label><i class="far fa-user"></i> Ваше имя</label>
+                    <input type="text" id="guestName" placeholder="Например, Ксю" required>
+                </div>
+                <div class="form-group">
+                    <label>Статус</label>
+                    <div class="radio-group" id="radioGroup">
+                        <label class="radio-option" data-value="coming">
+                            <input type="radio" name="attendance" value="coming" checked> 🎉 Приду с радостью!
+                        </label>
+                        <label class="radio-option" data-value="decline">
+                            <input type="radio" name="attendance" value="decline"> 😔 Не смогу, к сожалению
+                        </label>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn" id="submitResponseBtn">
+                    <i class="fas fa-paper-plane"></i> Отправить ответ
+                </button>
+            </form>
+        `;
+        container.innerHTML = formHtml;
+       
+        // добавляем обработчики для выделения выбранного радио
+        const radios = document.querySelectorAll('input[name="attendance"]');
+        const radioLabels = document.querySelectorAll('.radio-option');
+       
+        function updateRadioSelection() {
+            radioLabels.forEach(label => {
+                const radio = label.querySelector('input');
+                if (radio.checked) {
+                    label.classList.add('selected');
+                } else {
+                    label.classList.remove('selected');
+                }
+            });
+        }
+       
+        radios.forEach(radio => {
+            radio.addEventListener('change', updateRadioSelection);
+        });
+        updateRadioSelection();
+       
+        // обработчик отправки формы
+        const form = document.getElementById('rsvpForm');
+        if (form) {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const nameInput = document.getElementById('guestName');
+                let guestName = nameInput ? nameInput.value.trim() : '';
+                if (guestName === '') {
+                    // мини-уведомление без alert
+                    const warningDiv = document.createElement('div');
+                    warningDiv.className = 'response-message';
+                    warningDiv.style.background = '#ffe0b5';
+                    warningDiv.style.color = '#b45f1b';
+                    warningDiv.innerHTML = 'Пожалуйста, укажите ваше имя 💫';
+                    const oldMsg = form.parentNode.querySelector('.response-message');
+                    if (oldMsg) oldMsg.remove();
+                    form.parentNode.insertBefore(warningDiv, form.nextSibling);
+                    setTimeout(() => warningDiv.remove(), 2200);
+                    return;
+                }
+               
+                const selectedRadio = document.querySelector('input[name="attendance"]:checked');
+                const attendance = selectedRadio ? selectedRadio.value : 'coming';
+               
+                // сохраняем ответ
+                const responseData = {
+                    name: guestName,
+                    status: attendance,
+                    timestamp: Date.now()
+                };
+                sessionStorage.setItem(STORAGE_KEY, JSON.stringify(responseData));
+               
+                // Если гость выбрал "Приду с радостью" - праздничный конфетти!
+                if (attendance === 'coming') {
+                    launchConfetti();
+                } else {
+                    // легкая анимация грусти не нужна, но маленький блеск
+                    canvasConfetti({ particleCount: 20, spread: 40, origin: { y: 0.7 }, colors: ['#a0a0c0'] });
+                }
+               
+                // отображаем карточку с ответом
+                displayResponseCard(guestName, attendance);
+            });
+        }
+    }
+   
+    // проверяем, есть ли уже сохранённый ответ
+    function checkStoredResponse() {
+        const stored = sessionStorage.getItem(STORAGE_KEY);
+        if (stored) {
+            try {
+                const data = JSON.parse(stored);
+                if (data.name && data.status) {
+                    displayResponseCard(data.name, data.status);
+                    return true;
+                }
+            } catch(e) { console.warn(e); }
+        }
+        return false;
+    }
+   
+    // Инициализация: если нет сохранённого ответа, показываем форму
+    if (!checkStoredResponse()) {
+        loadInitialForm();
+    }
+   
+    // Дополнительный эффект: при клике на радио опции, менять стиль плавно
+    document.addEventListener('click', (e) => {
+        if (e.target.closest('.radio-option')) {
+            const container = e.target.closest('.radio-option');
+            const radio = container.querySelector('input[type="radio"]');
+            if (radio) radio.checked = true;
+            // триггер события change
+            const changeEvent = new Event('change', { bubbles: true });
+            radio.dispatchEvent(changeEvent);
+        }
+    });
+   
+    // Для плавной анимации при загрузке
+    window.addEventListener('load', () => {
+        // маленькая задержка для красивого появления
+        document.body.style.overflowX = 'hidden';
+        // дополнительно проверяем, чтобы таймер корректно обновился
+        updateCountdown();
+    });
+</script>
+</body>
+</html>
